@@ -41,7 +41,7 @@ HTMLAnchorElement.prototype.click = function(){
   if(name !== null && (h.indexOf('blob:') === 0 || h.indexOf('data:') === 0)){
     fetch(h).then(function(r){ return r.blob(); }).then(function(b){
       var fr = new FileReader();
-      fr.onload = function(){ var s = String(fr.result); A.saveFile(name || 'wordbank-file', b.type || 'application/octet-stream', s.slice(s.indexOf(',') + 1)); };
+      fr.onload = function(){ var s = String(fr.result); A.saveFile(name || 'wordbank-file', String(b.type || 'application/octet-stream').split(';')[0].trim(), s.slice(s.indexOf(',') + 1)); };
       fr.readAsDataURL(b);
     });
     return;
