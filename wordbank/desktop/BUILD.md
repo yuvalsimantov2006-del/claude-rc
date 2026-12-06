@@ -1,16 +1,19 @@
 # WordBank למחשב (Windows)
 
-עטיפת Electron סביב אותו קובץ HTML של האפליקציה.
+מתקין קטן (~3MB): משתמש ב-Neutralinojs ‏(v6.4.0) ובמנוע WebView2 שמובנה ב-Windows,
+במקום לארוז דפדפן שלם. ההתקנה למשתמש הנוכחי, בלי הרשאות מנהל.
 
 בנייה (Linux, בלי wine):
 
 ```sh
-cp ../WordBank-<ver>.html index.html      # הקובץ שנטען בחלון
-npm i -D electron@33.2.1 electron-builder@25.1.8 resedit@2.0.3
-npx electron-builder --win dir --x64       # dist/win-unpacked (האייקון נקבע ב-afterPack.js)
-makensis -DVER=<ver> -DVER4=<ver>.0.0 installer.nsi   # dist/WordBank-Setup-<ver>.exe
+mkdir -p app/resources app/bin
+cp neutralino.config.json app/
+cp ../WordBank-<ver>.html app/resources/index.html
+cp build/icon.png app/resources/icon.png
+# bin/: neutralino-win_x64.exe מתוך neutralinojs-v6.4.0.zip (GitHub releases)
+(cd app && npx @neutralinojs/neu@11.8.0 build)
+# שינוי שם ל-WordBank.exe + אייקון ופרטי גרסה עם resedit (ראו electron/afterPack.js)
+cp build/icon.ico . && makensis -DVER=<ver> -DVER4=<ver>.0.0 installer.nsi
 ```
 
-המתקין מתקין למשתמש הנוכחי (‎%LOCALAPPDATA%\Programs\WordBank‎), בלי הרשאות מנהל,
-יוצר קיצורי דרך בשולחן העבודה ובתפריט התחל, ונרשם ב"אפליקציות מותקנות" להסרה.
-הנתונים נשמרים ב-‎%APPDATA%\WordBank‎ ונשארים גם אחרי הסרה או עדכון.
+התיקייה `electron/` היא הגרסה הקודמת (86MB, ארוזה עם Chromium), נשמרת לגיבוי.
