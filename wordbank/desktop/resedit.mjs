@@ -1,0 +1,13 @@
+import fs from 'fs'; import * as RE from 'resedit';
+const R = RE.default || RE;
+const [exe, icoPath, ver] = process.argv.slice(2);
+const ex = R.NtExecutable.from(fs.readFileSync(exe), {ignoreCert:true});
+const res = R.NtExecutableResource.from(ex);
+const ico = R.Data.IconFile.from(fs.readFileSync(icoPath));
+R.Resource.IconGroupEntry.replaceIconsForResource(res.entries, 1, 1033, ico.icons.map(i=>i.data));
+let vi = R.Resource.VersionInfo.fromEntries(res.entries)[0] || R.Resource.VersionInfo.createEmpty();
+const v = ver.split('.').map(Number);
+vi.setFileVersion(v[0],v[1],v[2],0,1033); vi.setProductVersion(v[0],v[1],v[2],0,1033);
+vi.setStringValues({lang:1033,codepage:1200},{ProductName:'WordBank',FileDescription:'WordBank',CompanyName:'WordBank',LegalCopyright:'WordBank',OriginalFilename:'WordBank.exe',InternalName:'WordBank',FileVersion:ver,ProductVersion:ver});
+vi.outputToResourceEntries(res.entries); res.outputResource(ex);
+fs.writeFileSync(exe, Buffer.from(ex.generate())); console.log('ok', exe);

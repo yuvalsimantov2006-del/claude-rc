@@ -12,7 +12,7 @@ cp ../WordBank-<ver>.html app/resources/index.html
 cp build/icon.png app/resources/icon.png
 # bin/: neutralino-win_x64.exe מתוך neutralinojs-v6.4.0.zip (GitHub releases)
 (cd app && npx @neutralinojs/neu@11.8.0 build)
-# שינוי שם ל-WordBank.exe + אייקון ופרטי גרסה עם resedit (ראו electron/afterPack.js)
+# שינוי שם ל-WordBank.exe + אייקון ופרטי גרסה : node resedit.mjs app/dist/WordBank/WordBank.exe build/icon.ico <ver>.0
 cp build/icon.ico . && makensis -DVER=<ver> -DVER4=<ver>.0.0 installer.nsi
 ```
 
