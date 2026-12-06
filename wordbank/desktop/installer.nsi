@@ -1,10 +1,10 @@
 ; WordBank למחשב — מתקין קטן (משתמש במנוע WebView2 שמובנה ב-Windows)
 Unicode true
 !ifndef VER
-  !define VER "4.3.1"
+  !define VER "4.3.2"
 !endif
 !ifndef VER4
-  !define VER4 "4.3.1.0"
+  !define VER4 "4.3.2.0"
 !endif
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
@@ -64,6 +64,7 @@ FunctionEnd
 Section "WordBank" SecMain
   SectionIn RO
   nsExec::Exec 'taskkill /F /IM WordBank.exe'
+  Sleep 1200
   Sleep 500
   ; שאריות מגרסה ישנה (Electron), אם הייתה
   RMDir /r "$INSTDIR\resources"
