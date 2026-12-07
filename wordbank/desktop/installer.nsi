@@ -1,10 +1,10 @@
 ; WordBank למחשב — מתקין קטן (משתמש במנוע WebView2 שמובנה ב-Windows)
 Unicode true
 !ifndef VER
-  !define VER "4.4"
+  !define VER "4.5"
 !endif
 !ifndef VER4
-  !define VER4 "4.4.0.0"
+  !define VER4 "4.5.0.0"
 !endif
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
