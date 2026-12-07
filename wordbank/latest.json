@@ -1,0 +1,12 @@
+{
+  "version": "4.6",
+  "date": "2026-12-07",
+  "notes": [
+    "הודעה בתוך האפליקציה כשיש גרסה חדשה, עם כפתור הורדה",
+    "כרטיס \"עדכוני אפליקציה\" בלשונית עוד: הגרסה שלך ובדיקת עדכונים",
+    "דף הורדות קבוע ב־GitHub"
+  ],
+  "phone": "https://github.com/yuvalsimantov2006-del/claude-rc/raw/ccr-4634cde0-3ekdau/wordbank/WordBank-latest-apk.zip",
+  "desktop": "https://github.com/yuvalsimantov2006-del/claude-rc/raw/ccr-4634cde0-3ekdau/wordbank/desktop/WordBank-Setup.zip",
+  "page": "https://github.com/yuvalsimantov2006-del/claude-rc/tree/ccr-4634cde0-3ekdau/wordbank"
+}
