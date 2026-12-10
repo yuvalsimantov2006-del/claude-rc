@@ -1,12 +1,10 @@
 {
-  "version": "5.1",
+  "version": "5.2",
   "date": "2026-12-10",
   "notes": [
-    "מאגר המילים גדל ל-100,211 מילים באנגלית, עם 63,632 מילים חדשות",
-    "כל המילים מ-a עד z עם תרגום לעברית, למשל embitter (להמרר)",
-    "המילים החדשות מסודרות לרמות B2, C1 ו-C2 לפי כמה הן שכיחות",
-    "מילים נדירות מאוד, שמות פרטיים וקיצורים סוננו",
-    "החיפוש והטעינה נשארו מהירים"
+    "מאגר המילים גדל ל-102,331 מילים",
+    "נוספו 2,120 מילים וביטויים מוויקימילון, למשל brown dwarf (ננס חום)",
+    "916 מילים קיבלו תרגום נוסף מוויקימילון"
   ],
   "phone": "https://github.com/yuvalsimantov2006-del/claude-rc/raw/ccr-4634cde0-3ekdau/wordbank/WordBank-latest-apk.zip",
   "desktop": "https://github.com/yuvalsimantov2006-del/claude-rc/raw/ccr-4634cde0-3ekdau/wordbank/desktop/WordBank-Setup.zip",
