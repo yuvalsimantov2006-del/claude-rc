@@ -9,7 +9,7 @@ ICON_ID=0x7f010000
 # (tag, [(ns_is_android, name, type, value)], children)
 def el(tag, attrs, kids=()): return (tag, attrs, list(kids))
 S=lambda n,v:(True,n,T_STR,v)
-manifest=el('manifest',[(True,'versionCode',T_DEC,60),(True,'versionName',T_STR,'6.0'),(False,'package',T_STR,'com.wordbank.app')],[
+manifest=el('manifest',[(True,'versionCode',T_DEC,61),(True,'versionName',T_STR,'7.0'),(False,'package',T_STR,'com.wordbank.app')],[
  el('uses-sdk',[(True,'minSdkVersion',T_DEC,21),(True,'targetSdkVersion',T_DEC,28)]),
  el('uses-permission',[S('name','android.permission.INTERNET')]),
  el('uses-permission',[S('name','android.permission.RECORD_AUDIO')]),
