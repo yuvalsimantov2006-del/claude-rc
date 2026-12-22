@@ -4,8 +4,10 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -49,15 +51,14 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        /* הצבעים של הערכה האחרונה, כדי שהחלון ייפתח ישר בצבע הנכון */
+        SharedPreferences sp = getSharedPreferences("wb", MODE_PRIVATE);
+        int bg = sp.getInt("bg", Color.parseColor("#F4F3EF"));
+        boolean dark = sp.getBoolean("dark", false);
+        setTheme(dark ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
         super.onCreate(savedInstanceState);
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
-        Window w = getWindow();
-        if (Build.VERSION.SDK_INT >= 21) {
-            w.setStatusBarColor(Color.parseColor("#100c19"));
-            w.setNavigationBarColor(Color.parseColor("#100c19"));
-        }
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#100c19"));
+        applyColors(bg, dark);
         setContentView(web);
 
         WebSettings s = web.getSettings();
@@ -138,8 +139,33 @@ public class MainActivity extends Activity {
             @Override public void onError(String id) { js("window.WBTTS&&WBTTS._end(" + JSONObject.quote(id) + ",true)"); }
         });
 
-        if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl("file:///android_asset/index.html");
+        /* תמיד טוענים מחדש: הנתונים נשמרים באפליקציה, ושחזור מצב הדף עלול להשאיר מסך ריק */
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void applyColors(int bg, boolean dark) {
+        Window w = getWindow();
+        w.setBackgroundDrawable(new ColorDrawable(bg));
+        if (web != null) web.setBackgroundColor(bg);
+        int flags = w.getDecorView().getSystemUiVisibility();
+        flags &= ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        /* אייקונים כהים על רקע בהיר נתמכים מאנדרואיד 6 (שורת מצב) ו־8 (סרגל ניווט) */
+        if (!dark && Build.VERSION.SDK_INT >= 23) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (!dark && Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        w.getDecorView().setSystemUiVisibility(flags);
+        int old = Color.parseColor("#100c19");
+        w.setStatusBarColor(dark || Build.VERSION.SDK_INT >= 23 ? bg : old);
+        w.setNavigationBarColor(dark || Build.VERSION.SDK_INT >= 26 ? bg : old);
+    }
+
+    /* מסך הפתיחה של המערכת (אנדרואיד 12 ומעלה): בהיר או כהה לפי הערכה, מהפתיחה הבאה */
+    private void systemSplash(boolean dark) {
+        if (Build.VERSION.SDK_INT < 31) return;
+        try {
+            Object splash = Activity.class.getMethod("getSplashScreen").invoke(this);
+            Class.forName("android.window.SplashScreen").getMethod("setSplashScreenTheme", int.class)
+                .invoke(splash, dark ? android.R.style.Theme_Material_NoActionBar : android.R.style.Theme_Material_Light_NoActionBar);
+        } catch (Throwable t) { }
     }
 
     private boolean openExternal(String url) {
@@ -202,6 +228,19 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        @JavascriptInterface public void setTheme(final String color, final boolean dark) {
+            runOnUiThread(new Runnable() { public void run() {
+                try {
+                    int bg = Color.parseColor(color);
+                    SharedPreferences sp = getSharedPreferences("wb", MODE_PRIVATE);
+                    if (sp.contains("bg") && sp.getInt("bg", 0) == bg && sp.getBoolean("dark", false) == dark) return;
+                    sp.edit().putInt("bg", bg).putBoolean("dark", dark).apply();
+                    applyColors(bg, dark);
+                    systemSplash(dark);
+                } catch (Exception e) { }
+            }});
+        }
+
         @JavascriptInterface public boolean ttsReady() { return ttsReady; }
 
         @JavascriptInterface public void speak(final String text, final float rate, final String lang, final String id) {
@@ -319,11 +358,10 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         web.evaluateJavascript("(function(){try{return (window.WordBankHome&&WordBankHome.back())?'1':'0'}catch(e){return '0'}})()",
             new ValueCallback<String>() { public void onReceiveValue(String v) {
-                if (v == null || !v.contains("1")) MainActivity.super.onBackPressed();
+                /* מדף הבית: לרקע במקום סגירה, כדי שהחזרה לאפליקציה תהיה מיידית */
+                if ((v == null || !v.contains("1")) && !moveTaskToBack(true)) MainActivity.super.onBackPressed();
             }});
     }
-
-    @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
 
     @Override protected void onPause() {
         super.onPause();

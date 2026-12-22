@@ -9,7 +9,7 @@ ICON_ID=0x7f010000
 # (tag, [(ns_is_android, name, type, value)], children)
 def el(tag, attrs, kids=()): return (tag, attrs, list(kids))
 S=lambda n,v:(True,n,T_STR,v)
-manifest=el('manifest',[(True,'versionCode',T_DEC,65),(True,'versionName',T_STR,'7.3'),(False,'package',T_STR,'com.wordbank.app')],[
+manifest=el('manifest',[(True,'versionCode',T_DEC,66),(True,'versionName',T_STR,'7.3.1'),(False,'package',T_STR,'com.wordbank.app')],[
  el('uses-sdk',[(True,'minSdkVersion',T_DEC,21),(True,'targetSdkVersion',T_DEC,28)]),
  el('uses-permission',[S('name','android.permission.INTERNET')]),
  el('uses-permission',[S('name','android.permission.RECORD_AUDIO')]),
@@ -17,7 +17,7 @@ manifest=el('manifest',[(True,'versionCode',T_DEC,65),(True,'versionName',T_STR,
  el('uses-permission',[S('name','android.permission.MODIFY_AUDIO_SETTINGS')]),
  el('uses-feature',[S('name','android.hardware.camera'),(True,'required',T_BOOL,False)]),
  el('uses-feature',[S('name','android.hardware.microphone'),(True,'required',T_BOOL,False)]),
- el('application',[(True,'theme',T_REF,16974382),S('label','WordBank'),(True,'icon',T_REF,ICON_ID),(True,'allowBackup',T_BOOL,True),(True,'hardwareAccelerated',T_BOOL,True),(True,'usesCleartextTraffic',T_BOOL,True)],[
+ el('application',[(True,'theme',T_REF,16974401),S('label','WordBank'),(True,'icon',T_REF,ICON_ID),(True,'allowBackup',T_BOOL,True),(True,'hardwareAccelerated',T_BOOL,True),(True,'usesCleartextTraffic',T_BOOL,True)],[
    el('activity',[S('name','com.wordbank.app.MainActivity'),S('label','WordBank'),(True,'exported',T_BOOL,True),(True,'launchMode',T_DEC,2),
                   (True,'configChanges',T_HEX,0x80|0x400|0x20|0x10|0x100|0x200),(True,'windowSoftInputMode',T_HEX,0x10)],[
      el('intent-filter',[],[el('action',[S('name','android.intent.action.MAIN')]),el('category',[S('name','android.intent.category.LAUNCHER')])])])])])
