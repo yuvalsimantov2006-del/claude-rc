@@ -358,8 +358,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         web.evaluateJavascript("(function(){try{return (window.WordBankHome&&WordBankHome.back())?'1':'0'}catch(e){return '0'}})()",
             new ValueCallback<String>() { public void onReceiveValue(String v) {
-                /* מדף הבית: לרקע במקום סגירה, כדי שהחזרה לאפליקציה תהיה מיידית */
-                if ((v == null || !v.contains("1")) && !moveTaskToBack(true)) MainActivity.super.onBackPressed();
+                if (v == null || !v.contains("1")) MainActivity.super.onBackPressed();
             }});
     }
 
